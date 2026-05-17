@@ -4,9 +4,10 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Heart } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 
 interface PropertyCardProps {
-  id?: string | number
+  id: string | number
   title: string
   location?: string
   address?: string
@@ -21,6 +22,7 @@ interface PropertyCardProps {
 }
 
 export function PropertyCard({
+  id,
   title,
   location,
   address,
@@ -87,9 +89,11 @@ export function PropertyCard({
           )}
         </div>
 
+        <Link href={`/listings/${id}`}>
         <Button className="w-full bg-primary hover:bg-primary/90 text-white">
           View Details
         </Button>
+      </Link>
       </div>
     </div>
   )
