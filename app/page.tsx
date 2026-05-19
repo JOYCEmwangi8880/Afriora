@@ -2,6 +2,7 @@ import { Navigation } from '@/components/Navigation'
 import { Hero } from '@/components/Hero'
 import { FeaturedProperties } from '@/components/FeaturedProperties'
 import { FeaturedCounties } from '@/components/FeaturedCounties'
+import { Testimonials } from '@/components/Testimonials'
 import { Footer } from '@/components/Footer'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
@@ -125,6 +126,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <Testimonials />
 
       <Footer />
     </main>
