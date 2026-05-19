@@ -9,7 +9,7 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: 'Afriora | Luxury Real Estate in Kenya',
   description: 'Discover premium residential properties across Kenya. Find your dream home in Nairobi, Nakuru, Naivasha, and more. Expert real estate services by Joyce Mwangi.',
-  generator: 'v0.app',
+  
   icons: {
     icon: [
       {
