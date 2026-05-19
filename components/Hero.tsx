@@ -2,108 +2,89 @@
 
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Search } from 'lucide-react'
 
 export function Hero() {
   return (
     <section 
-      className="relative w-full h-96 sm:h-[500px] bg-cover bg-center flex items-center justify-center"
+      className="relative w-full h-screen max-h-[600px] bg-cover bg-center flex items-center justify-center"
       style={{
         backgroundImage: 'url(/hero-background.jpg)',
       }}
     >
       {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/40"></div>
+      <div className="absolute inset-0 bg-black/35"></div>
 
       {/* Content */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-8">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 text-balance">
-            Your Home, Our Commitment
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-8 text-center">
+        <div className="mb-12">
+          <p className="text-lg text-white/90 mb-3 tracking-widest font-light">
+            JOYCE MWANGI, REALTOR®
+          </p>
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight">
+            AFRIORA HOMES
           </h1>
-          <p className="text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto text-pretty">
-            Discover premium residential properties across Kenya&apos;s finest locations
+          <p className="text-xl text-white/95 mb-12 font-light tracking-wide">
+            YOUR HOME. MY COMMITMENT.
           </p>
         </div>
 
-        {/* Search Bar */}
-        <div className="bg-white rounded-lg shadow-2xl p-6 sm:p-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {/* Search Bar - Compact Version */}
+        <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-2xl p-6 sm:p-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
             <div>
-              <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">County</label>
-              <Select defaultValue="all">
-                <SelectTrigger className="bg-white border border-gray-300">
-                  <SelectValue placeholder="All Counties" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Counties</SelectItem>
-                  <SelectItem value="nairobi">Nairobi</SelectItem>
-                  <SelectItem value="nakuru">Nakuru</SelectItem>
-                  <SelectItem value="naivasha">Naivasha</SelectItem>
-                  <SelectItem value="mombasa">Mombasa</SelectItem>
-                  <SelectItem value="kisumu">Kisumu</SelectItem>
-                  <SelectItem value="karen">Karen</SelectItem>
-                  <SelectItem value="westlands">Westlands</SelectItem>
-                </SelectContent>
-              </Select>
+              <label className="block text-xs font-semibold text-foreground mb-2 uppercase tracking-wide">Location</label>
+              <Input 
+                placeholder="Enter Cities or Areas" 
+                className="bg-white border border-gray-300 h-12"
+              />
             </div>
 
             <div>
-              <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">Property Type</label>
-              <Select defaultValue="all">
-                <SelectTrigger className="bg-white border border-gray-300">
-                  <SelectValue placeholder="All Types" />
+              <label className="block text-xs font-semibold text-foreground mb-2 uppercase tracking-wide">Price Range</label>
+              <Select defaultValue="any">
+                <SelectTrigger className="bg-white border border-gray-300 h-12">
+                  <SelectValue placeholder="Any Price" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Types</SelectItem>
-                  <SelectItem value="home">Home</SelectItem>
-                  <SelectItem value="villa">Villa</SelectItem>
-                  <SelectItem value="apartment">Apartment</SelectItem>
-                  <SelectItem value="townhouse">Townhouse</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div>
-              <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">Min Price</label>
-              <Select defaultValue="all">
-                <SelectTrigger className="bg-white border border-gray-300">
-                  <SelectValue placeholder="No Limit" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">No Limit</SelectItem>
+                  <SelectItem value="any">Any Price</SelectItem>
                   <SelectItem value="10m">KES 10M+</SelectItem>
                   <SelectItem value="25m">KES 25M+</SelectItem>
                   <SelectItem value="50m">KES 50M+</SelectItem>
                   <SelectItem value="75m">KES 75M+</SelectItem>
-                  <SelectItem value="100m">KES 100M+</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div>
-              <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">Max Price</label>
-              <Select defaultValue="all">
-                <SelectTrigger className="bg-white border border-gray-300">
-                  <SelectValue placeholder="No Limit" />
+              <label className="block text-xs font-semibold text-foreground mb-2 uppercase tracking-wide">Beds & Baths</label>
+              <Select defaultValue="any">
+                <SelectTrigger className="bg-white border border-gray-300 h-12">
+                  <SelectValue placeholder="Any Beds, Any Baths" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">No Limit</SelectItem>
-                  <SelectItem value="25m">KES 25M</SelectItem>
-                  <SelectItem value="50m">KES 50M</SelectItem>
-                  <SelectItem value="75m">KES 75M</SelectItem>
-                  <SelectItem value="100m">KES 100M</SelectItem>
+                  <SelectItem value="any">Any Beds, Any Baths</SelectItem>
+                  <SelectItem value="1b">1 Bedroom</SelectItem>
+                  <SelectItem value="2b">2 Bedrooms</SelectItem>
+                  <SelectItem value="3b">3+ Bedrooms</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
-            <div className="flex items-end">
-              <Link href="/properties" className="w-full">
-                <Button className="w-full bg-primary hover:bg-primary/90 text-white font-semibold h-10">
-                  Advanced Search
-                </Button>
-              </Link>
-            </div>
+            <Link href="/search" className="w-full">
+              <Button className="w-full bg-primary hover:bg-primary/90 text-white font-semibold h-12 gap-2">
+                <Search className="w-5 h-5" />
+                Search
+              </Button>
+            </Link>
+          </div>
+
+          <div className="mt-4 text-center">
+            <Link href="/search" className="text-xs text-primary hover:text-primary/80 font-semibold tracking-wide uppercase">
+              ADDITIONAL SEARCH OPTIONS →
+            </Link>
           </div>
         </div>
       </div>
