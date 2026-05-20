@@ -77,13 +77,6 @@ export function Navigation() {
               Properties
             </Link>
             <Link 
-              href="/search" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Search
-            </Link>
-            <Link 
               href="/market-report" 
               className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
               onClick={() => setMobileMenuOpen(false)}
