@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { AgentProfileIcon } from '@/components/AgentProfileIcon'
 import { useState } from 'react'
 
 export function Navigation() {
@@ -41,12 +42,15 @@ export function Navigation() {
             </Link>
           </div>
           
-          {/* CTA Button */}
-          <Link href="/contact" className="hidden md:block">
-            <Button className="bg-primary hover:bg-primary/90 text-white">
-              Get in Touch
-            </Button>
-          </Link>
+          {/* CTA Button & Agent Profile Icon */}
+          <div className="hidden md:flex gap-4 items-center">
+            <Link href="/contact">
+              <Button className="bg-primary hover:bg-primary/90 text-white">
+                Get in Touch
+              </Button>
+            </Link>
+            <AgentProfileIcon />
+          </div>
 
           {/* Mobile Menu Button */}
           <button 
@@ -103,6 +107,48 @@ export function Navigation() {
               onClick={() => setMobileMenuOpen(false)}
             >
               Contact
+            </Link>
+            <Link 
+              href="/neighborhoods" 
+              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Neighborhoods
+            </Link>
+            <Link 
+              href="/map-search" 
+              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Map Search
+            </Link>
+            <Link 
+              href="/virtual-tours" 
+              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Virtual Tours
+            </Link>
+            <Link 
+              href="/dashboard" 
+              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Dashboard
+            </Link>
+            <Link 
+              href="/glossary" 
+              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Glossary
+            </Link>
+            <Link 
+              href="/compare" 
+              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Compare
             </Link>
             <div className="px-6 pt-2">
               <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
