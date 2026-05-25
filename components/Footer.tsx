@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Phone, Mail, MapPin } from 'lucide-react'
+import { Phone, Mail, MapPin, Facebook, X, Instagram, Linkedin } from 'lucide-react'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -18,9 +18,23 @@ export function Footer() {
               </div>
               <span className="text-2xl font-bold">Afriora</span>
             </div>
-            <p className="text-white/80 text-sm">
+            <p className="text-white/80 text-sm mb-4">
               Kenya&apos;s premier real estate platform for luxury residential properties.
             </p>
+            <div className="flex gap-4">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="transition hover:opacity-80">
+                <Facebook className="w-5 h-5" style={{ color: '#1877F2' }} />
+              </a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="transition hover:opacity-80">
+                <X className="w-5 h-5" style={{ color: '#000000' }} />
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="transition hover:opacity-80">
+                <Instagram className="w-5 h-5" style={{ color: '#E1306C' }} />
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="transition hover:opacity-80">
+                <Linkedin className="w-5 h-5" style={{ color: '#0A66C2' }} />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}
