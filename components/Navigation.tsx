@@ -28,6 +28,9 @@ export function Navigation() {
             <Link href="/properties" className="text-sm font-medium text-foreground hover:text-primary transition">
               Properties
             </Link>
+            <Link href="/neighborhoods" className="text-sm font-medium text-foreground hover:text-primary transition">
+              Communities
+            </Link>
             <Link href="/market-report" className="text-sm font-medium text-foreground hover:text-primary transition">
               Market
             </Link>
@@ -65,93 +68,58 @@ export function Navigation() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 bg-white px-0 py-4 space-y-2 pb-4">
+          <div className="md:hidden border-t border-gray-200 bg-white px-0 py-4 space-y-1 pb-4">
             <Link 
               href="/" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              className="block px-6 py-2.5 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary transition"
               onClick={() => setMobileMenuOpen(false)}
             >
               Home
             </Link>
             <Link 
               href="/properties" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              className="block px-6 py-2.5 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary transition"
               onClick={() => setMobileMenuOpen(false)}
             >
               Properties
             </Link>
             <Link 
+              href="/neighborhoods" 
+              className="block px-6 py-2.5 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary transition"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Communities
+            </Link>
+            <Link 
               href="/market-report" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              className="block px-6 py-2.5 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary transition"
               onClick={() => setMobileMenuOpen(false)}
             >
               Market
             </Link>
             <Link 
               href="/blog" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              className="block px-6 py-2.5 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary transition"
               onClick={() => setMobileMenuOpen(false)}
             >
               Blog
             </Link>
             <Link 
               href="/about" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              className="block px-6 py-2.5 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary transition"
               onClick={() => setMobileMenuOpen(false)}
             >
               About
             </Link>
             <Link 
               href="/contact" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
+              className="block px-6 py-2.5 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary transition"
               onClick={() => setMobileMenuOpen(false)}
             >
               Contact
             </Link>
-            <Link 
-              href="/neighborhoods" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Neighborhoods
-            </Link>
-            <Link 
-              href="/map-search" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Map Search
-            </Link>
-            <Link 
-              href="/virtual-tours" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Virtual Tours
-            </Link>
-            <Link 
-              href="/dashboard" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Dashboard
-            </Link>
-            <Link 
-              href="/glossary" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Glossary
-            </Link>
-            <Link 
-              href="/compare" 
-              className="block px-6 py-2 text-sm font-medium text-foreground hover:bg-gray-50 hover:text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Compare
-            </Link>
-            <div className="px-6 pt-2">
-              <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
+            <div className="px-6 pt-4 pb-2 border-t border-gray-200 mt-2">
+              <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="block w-full">
                 <Button className="w-full bg-primary hover:bg-primary/90 text-white">
                   Get in Touch
                 </Button>
