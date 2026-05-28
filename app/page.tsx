@@ -2,18 +2,126 @@ import { Navigation } from '@/components/Navigation'
 import { Hero } from '@/components/Hero'
 import { FeaturedProperties } from '@/components/FeaturedProperties'
 import { FeaturedCounties } from '@/components/FeaturedCounties'
+import { NeighborhoodCard } from '@/components/NeighborhoodCard'
+import { neighborhoods } from '@/lib/data/neighborhoods'
+// import { AgentProfile } from '@/components/AgentProfile'
 import { Testimonials } from '@/components/Testimonials'
 import { Footer } from '@/components/Footer'
 import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Search, Home as HomeIcon, Mail, Bell, Calendar, User, Clock, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import { getAllBlogPosts } from '@/lib/data/blog-posts'
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
       <Navigation />
       <Hero />
+
+     {/* Quick Actions Section */}
+<section className="py-28 bg-white">
+  <div className="max-w-7xl mx-auto px-6 sm:px-8">
+    <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+      {/* CARD 1 */}
+      <div className="rounded-2xl border border-gray-200 bg-white p-10 text-foreground transition hover:shadow-lg hover:-translate-y-1">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black text-white mb-6">
+          <Search className="w-7 h-7" />
+        </div>
+
+        <h3 className="text-2xl font-bold mb-4 text-black">
+          START YOUR SEARCH
+        </h3>
+
+        <p className="text-gray-600 mb-6 leading-relaxed">
+          Search for your perfect home. Save your search and receive notifications when new listings match your criteria.
+        </p>
+
+        <Link href="/search">
+          <Button className="bg-black text-white hover:bg-gray-800">
+            Search Now
+          </Button>
+        </Link>
+      </div>
+
+      {/* CARD 2 */}
+      <div className="rounded-2xl border border-gray-200 bg-white p-10 text-foreground transition hover:shadow-lg hover:-translate-y-1">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black text-white mb-6">
+          <HomeIcon className="w-7 h-7" />
+        </div>
+
+        <h3 className="text-2xl font-bold mb-4 text-black">
+          YOUR HOME'S VALUE
+        </h3>
+
+        <p className="text-gray-600 mb-6 leading-relaxed">
+          Trust the sale of your home to a trusted partner. Our experts guide you through every step of the process.
+        </p>
+
+        <Link href="/home-valuation">
+          <Button className="bg-black text-white hover:bg-gray-800">
+            Get Valuation
+          </Button>
+        </Link>
+      </div>
+
+      {/* CARD 3 */}
+      <div className="rounded-2xl border border-gray-200 bg-white p-10 text-foreground transition hover:shadow-lg hover:-translate-y-1">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black text-white mb-6">
+          <Mail className="w-7 h-7" />
+        </div>
+
+        <h3 className="text-2xl font-bold mb-4 text-black">
+          CONTACT US TODAY
+        </h3>
+
+        <p className="text-gray-600 mb-6 leading-relaxed">
+          We are committed to providing the best service to buyers and sellers. Our team is ready to help you.
+        </p>
+
+        <Link href="/contact">
+          <Button className="bg-black text-white hover:bg-gray-800">
+            Contact Us
+          </Button>
+        </Link>
+      </div>
+
+    </div>
+  </div>
+</section>
+
       <FeaturedProperties />
       <FeaturedCounties />
+      
+      {/* Featured Neighborhoods Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+              Explore Premier Communities
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+              Discover detailed guides to Kenya's most desirable neighborhoods with market insights, amenities, schools, and investment data.
+            </p>
+            <Link href="/neighborhoods">
+              <Button className="bg-primary text-white hover:bg-primary/90">
+                View All Communities
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {neighborhoods.slice(0, 3).map((neighborhood) => (
+              <NeighborhoodCard key={neighborhood.id} neighborhood={neighborhood} />
+            ))}
+          </div>
+        </div>
+      </section>
+      
+      {/* Agent Profile Section */}
+      {/* <AgentProfile /> */}
       
       {/* Real Estate Services Section */}
       <section className="bg-white px-6 py-16 sm:px-8 lg:px-12">
@@ -127,9 +235,106 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Blog Preview Section */}
+      <BlogPreviewSection />
+      
+      {/* Email Alerts CTA */}
+      <section className="bg-gradient-to-r from-primary/90 to-primary px-6 py-16 sm:px-8 lg:px-12">
+        <div className="max-w-4xl mx-auto text-center text-white">
+          <div className="flex items-center justify-center mb-4">
+            <Bell className="w-8 h-8" />
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Stay Updated with Property Alerts</h2>
+          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+            Get personalized listing alerts delivered directly to your inbox. Be the first to know about new properties that match your criteria.
+          </p>
+          <Link href="/email-alerts">
+            <Button className="bg-white text-primary hover:bg-gray-100 font-semibold px-8 py-3 text-lg">
+              Sign Up for Alerts
+            </Button>
+          </Link>
+        </div>
+      </section>
+
       <Testimonials />
 
       <Footer />
     </main>
+  )
+}
+
+function BlogPreviewSection() {
+  const posts = getAllBlogPosts()
+  const featuredPosts = posts.slice(0, 3)
+
+  return (
+    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+            Latest Real Estate Insights
+          </h2>
+          <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
+            Stay informed with expert tips, market trends, and buying/selling strategies
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 mb-8">
+          {featuredPosts.map((post) => (
+            <Card key={post.id} className="overflow-hidden hover:shadow-lg transition flex flex-col">
+              <div className="h-48 bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
+                <span className="text-5xl">
+                  {post.category === 'Investment' && '💼'}
+                  {post.category === 'Buying' && '🏠'}
+                  {post.category === 'Valuation' && '💰'}
+                  {post.category === 'Market Trends' && '📈'}
+                  {post.category === 'Selling' && '🔑'}
+                </span>
+              </div>
+
+              <div className="p-6 flex flex-col flex-grow">
+                <div className="inline-block px-2 py-1 bg-primary/10 text-primary rounded text-xs font-semibold mb-3 w-fit">
+                  {post.category}
+                </div>
+
+                <h3 className="text-xl font-bold text-foreground mb-3 line-clamp-2">
+                  {post.title}
+                </h3>
+
+                <p className="text-foreground/70 text-sm mb-4 line-clamp-2 flex-grow">
+                  {post.excerpt}
+                </p>
+
+                <div className="flex gap-4 text-xs text-foreground/60 mb-4">
+                  <div className="flex items-center gap-1">
+                    <User className="w-3 h-3" />
+                    {post.author}
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Clock className="w-3 h-3" />
+                    {post.readTime} min
+                  </div>
+                </div>
+
+                <Link href={`/blog/${post.slug}`}>
+                  <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground gap-2">
+                    Read More
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </Link>
+              </div>
+            </Card>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <Link href="/blog">
+            <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3">
+              View All Articles
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </section>
   )
 }
