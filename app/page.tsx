@@ -9,6 +9,7 @@ import { Testimonials } from '@/components/Testimonials'
 import { Footer } from '@/components/Footer'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
 import { Search, Home as HomeIcon, Mail, Bell, Calendar, User, Clock, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { getAllBlogPosts } from '@/lib/data/blog-posts'
@@ -257,6 +258,79 @@ export default function Home() {
       </section>
 
       <Testimonials />
+
+      {/* Referral Program CTA Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-white rounded-2xl p-8 md:p-12 border border-blue-200 shadow-lg">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              {/* Left Content */}
+              <div>
+                <Badge className="bg-blue-100 text-blue-800 mb-4" variant="outline">
+                  New Feature
+                </Badge>
+                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                  Earn with Our Referral Program
+                </h2>
+                <p className="text-lg text-foreground/70 mb-6">
+                  Share Afriora Homes with your network and earn KES 5,000 for every successful referral. Your friends also get a discount!
+                </p>
+
+                <ul className="space-y-3 mb-8">
+                  <li className="flex items-center gap-3">
+                    <ArrowRight className="w-5 h-5 text-blue-600 flex-shrink-0" />
+                    <span className="text-foreground">Unlimited earning potential</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <ArrowRight className="w-5 h-5 text-blue-600 flex-shrink-0" />
+                    <span className="text-foreground">Easy sharing via WhatsApp, Email & more</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <ArrowRight className="w-5 h-5 text-blue-600 flex-shrink-0" />
+                    <span className="text-foreground">Real-time tracking dashboard</span>
+                  </li>
+                </ul>
+
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Link href="/referral/join">
+                    <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8">
+                      Join Program
+                    </Button>
+                  </Link>
+                  <Link href="/referral">
+                    <Button variant="outline" className="border-blue-300 text-blue-600 hover:bg-blue-50 px-8">
+                      Learn More
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right Visual */}
+              <div className="hidden md:block">
+                <Card className="p-6 bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between p-3 bg-white/10 rounded-lg">
+                      <span className="font-semibold">Your Earnings</span>
+                      <span className="text-2xl font-bold">KES 50,000</span>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-white/10 rounded-lg">
+                      <span className="font-semibold">Active Referrals</span>
+                      <span className="text-2xl font-bold">10</span>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-white/10 rounded-lg">
+                      <span className="font-semibold">Your Rank</span>
+                      <span className="text-2xl font-bold">#23</span>
+                    </div>
+                    <p className="text-sm text-white/80 pt-4 border-t border-white/20">
+                      Start sharing today and watch your earnings grow!
+                    </p>
+                  </div>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </main>
