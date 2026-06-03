@@ -9,6 +9,8 @@ import Link from 'next/link'
 import { ArrowRight, MapPin, Home, TrendingUp, GraduationCap, Car, DollarSign, Clock, Users, MapIcon } from 'lucide-react'
 import { notFound } from 'next/navigation'
 
+export const dynamic = 'force-dynamic'
+
 export const generateStaticParams = () => {
   return neighborhoods.map((neighborhood) => ({
     slug: neighborhood.slug,

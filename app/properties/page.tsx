@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { PropertyCard } from '@/components/PropertyCard'
@@ -47,10 +48,19 @@ const BEDROOM_OPTIONS = [
 ]
 
 export default function PropertiesPage() {
-  const [selectedCounty, setSelectedCounty] = useState('All')
+  const searchParams = useSearchParams()
+  const countyFromParams = searchParams.get('county') || 'All'
+  
+  const [selectedCounty, setSelectedCounty] = useState(countyFromParams)
   const [selectedPrice, setSelectedPrice] = useState('all')
   const [selectedType, setSelectedType] = useState('All Types')
   const [selectedBeds, setSelectedBeds] = useState('any')
+  
+  useEffect(() => {
+    if (countyFromParams !== 'All') {
+      setSelectedCounty(countyFromParams)
+    }
+  }, [countyFromParams])
 
   const filteredProperties = properties.filter(property => {
     const countyMatch =
