@@ -98,56 +98,27 @@ export default function SearchProperties() {
               {/* Location */}
               <div>
                 <Label htmlFor="location">Location</Label>
-                <Input
-                  id="location"
-                  placeholder="County or Area"
-                  value={filters.location}
-                  onChange={(e) => handleFilterChange('location', e.target.value)}
-                  className="mt-2"
-                />
-              </div>
-
-              {/* Property Type */}
-              <div>
-                <Label htmlFor="propertyType">Property Type</Label>
-                <Select value={filters.propertyType || "all"} onValueChange={(value) => handleFilterChange('propertyType', value === 'all' ? '' : value)}>
+                <Select value={filters.location || "all"} onValueChange={(value) => handleFilterChange('location', value === 'all' ? '' : value)}>
                   <SelectTrigger className="mt-2">
-                    <SelectValue placeholder="All Types" />
+                    <SelectValue placeholder="All Locations" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All Types</SelectItem>
-                    <SelectItem value="residential">Residential</SelectItem>
-                    <SelectItem value="commercial">Commercial</SelectItem>
-                    <SelectItem value="land">Land</SelectItem>
-                    <SelectItem value="apartment">Apartment</SelectItem>
+                    <SelectItem value="all">All Locations</SelectItem>
+                    <SelectItem value="Karen">Karen</SelectItem>
+                    <SelectItem value="Westlands">Westlands</SelectItem>
+                    <SelectItem value="Kilimani">Kilimani</SelectItem>
+                    <SelectItem value="Upper Hill">Upper Hill</SelectItem>
+                    <SelectItem value="CBD">CBD</SelectItem>
+                    <SelectItem value="Nakuru">Nakuru</SelectItem>
+                    <SelectItem value="Naivasha">Naivasha</SelectItem>
+                    <SelectItem value="Mombasa">Mombasa</SelectItem>
+                    <SelectItem value="Diani Beach, Mombasa">Diani Beach</SelectItem>
+                    <SelectItem value="Eldoret">Eldoret</SelectItem>
+                    <SelectItem value="Kisumu">Kisumu</SelectItem>
+                    <SelectItem value="Thika">Thika</SelectItem>
+                    <SelectItem value="Machakos">Machakos</SelectItem>
                   </SelectContent>
                 </Select>
-              </div>
-
-              {/* Min Price */}
-              <div>
-                <Label htmlFor="priceMin">Min Price (KES)</Label>
-                <Input
-                  id="priceMin"
-                  type="number"
-                  placeholder="0"
-                  value={filters.priceMin}
-                  onChange={(e) => handleFilterChange('priceMin', e.target.value)}
-                  className="mt-2"
-                />
-              </div>
-
-              {/* Max Price */}
-              <div>
-                <Label htmlFor="priceMax">Max Price (KES)</Label>
-                <Input
-                  id="priceMax"
-                  type="number"
-                  placeholder="100,000,000"
-                  value={filters.priceMax}
-                  onChange={(e) => handleFilterChange('priceMax', e.target.value)}
-                  className="mt-2"
-                />
               </div>
 
               {/* Bedrooms */}
@@ -159,10 +130,11 @@ export default function SearchProperties() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="any">Any</SelectItem>
-                    <SelectItem value="1">1</SelectItem>
-                    <SelectItem value="2">2</SelectItem>
-                    <SelectItem value="3">3</SelectItem>
+                    <SelectItem value="1">1+</SelectItem>
+                    <SelectItem value="2">2+</SelectItem>
+                    <SelectItem value="3">3+</SelectItem>
                     <SelectItem value="4">4+</SelectItem>
+                    <SelectItem value="5">5+</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -176,9 +148,46 @@ export default function SearchProperties() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="any">Any</SelectItem>
-                    <SelectItem value="1">1</SelectItem>
-                    <SelectItem value="2">2</SelectItem>
+                    <SelectItem value="1">1+</SelectItem>
+                    <SelectItem value="2">2+</SelectItem>
                     <SelectItem value="3">3+</SelectItem>
+                    <SelectItem value="4">4+</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Min Price */}
+              <div>
+                <Label htmlFor="priceMin">Min Price (KES M)</Label>
+                <Select value={filters.priceMin || "all"} onValueChange={(value) => handleFilterChange('priceMin', value === 'all' ? '' : value)}>
+                  <SelectTrigger className="mt-2">
+                    <SelectValue placeholder="Any" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Any</SelectItem>
+                    <SelectItem value="1000000">1M</SelectItem>
+                    <SelectItem value="5000000">5M</SelectItem>
+                    <SelectItem value="10000000">10M</SelectItem>
+                    <SelectItem value="20000000">20M</SelectItem>
+                    <SelectItem value="50000000">50M</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Max Price */}
+              <div>
+                <Label htmlFor="priceMax">Max Price (KES M)</Label>
+                <Select value={filters.priceMax || "all"} onValueChange={(value) => handleFilterChange('priceMax', value === 'all' ? '' : value)}>
+                  <SelectTrigger className="mt-2">
+                    <SelectValue placeholder="Any" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Any</SelectItem>
+                    <SelectItem value="5000000">5M</SelectItem>
+                    <SelectItem value="10000000">10M</SelectItem>
+                    <SelectItem value="20000000">20M</SelectItem>
+                    <SelectItem value="50000000">50M</SelectItem>
+                    <SelectItem value="100000000">100M</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

@@ -32,49 +32,77 @@ export function Hero() {
         </div>
 
         {/* Search Bar - Compact Version */}
-        <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-2xl p-6 sm:p-8 max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-2xl p-6 sm:p-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
             <div>
-              <label className="block text-xs font-semibold text-foreground mb-2 uppercase tracking-wide">Location</label>
-              <Input 
-                placeholder="Enter Cities or Areas" 
-                className="bg-white border border-gray-300 h-12"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-foreground mb-2 uppercase tracking-wide">Price Range</label>
-              <Select defaultValue="any">
+              <label className="block text-xs font-semibold text-black mb-2 uppercase tracking-wide">Location</label>
+              <Select defaultValue="all">
                 <SelectTrigger className="bg-white border border-gray-300 h-12">
-                  <SelectValue placeholder="Any Price" />
+                  <SelectValue placeholder="All Locations" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="any">Any Price</SelectItem>
-                  <SelectItem value="10m">KES 10M+</SelectItem>
-                  <SelectItem value="25m">KES 25M+</SelectItem>
-                  <SelectItem value="50m">KES 50M+</SelectItem>
-                  <SelectItem value="75m">KES 75M+</SelectItem>
+                  <SelectItem value="all">All Locations</SelectItem>
+                  <SelectItem value="Karen">Karen</SelectItem>
+                  <SelectItem value="Westlands">Westlands</SelectItem>
+                  <SelectItem value="Kilimani">Kilimani</SelectItem>
+                  <SelectItem value="Nakuru">Nakuru</SelectItem>
+                  <SelectItem value="Mombasa">Mombasa</SelectItem>
+                  <SelectItem value="Eldoret">Eldoret</SelectItem>
+                  <SelectItem value="Kisumu">Kisumu</SelectItem>
+                  <SelectItem value="Naivasha">Naivasha</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-foreground mb-2 uppercase tracking-wide">Beds & Baths</label>
+              <label className="block text-xs font-semibold text-black mb-2 uppercase tracking-wide">Bedrooms</label>
               <Select defaultValue="any">
                 <SelectTrigger className="bg-white border border-gray-300 h-12">
-                  <SelectValue placeholder="Any Beds, Any Baths" />
+                  <SelectValue placeholder="Any" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="any">Any Beds, Any Baths</SelectItem>
-                  <SelectItem value="1b">1 Bedroom</SelectItem>
-                  <SelectItem value="2b">2 Bedrooms</SelectItem>
-                  <SelectItem value="3b">3+ Bedrooms</SelectItem>
+                  <SelectItem value="any">Any</SelectItem>
+                  <SelectItem value="1">1+</SelectItem>
+                  <SelectItem value="2">2+</SelectItem>
+                  <SelectItem value="3">3+</SelectItem>
+                  <SelectItem value="4">4+</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-black mb-2 uppercase tracking-wide">Price Range</label>
+              <Select defaultValue="all">
+                <SelectTrigger className="bg-white border border-gray-300 h-12">
+                  <SelectValue placeholder="Any Price" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Any Price</SelectItem>
+                  <SelectItem value="20m">Up to 20M</SelectItem>
+                  <SelectItem value="40m">20M - 40M</SelectItem>
+                  <SelectItem value="60m">40M - 60M</SelectItem>
+                  <SelectItem value="100m">100M+</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-black mb-2 uppercase tracking-wide">Bathrooms</label>
+              <Select defaultValue="any">
+                <SelectTrigger className="bg-white border border-gray-300 h-12">
+                  <SelectValue placeholder="Any" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="any">Any</SelectItem>
+                  <SelectItem value="1">1+</SelectItem>
+                  <SelectItem value="2">2+</SelectItem>
+                  <SelectItem value="3">3+</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <Link href="/search" className="w-full">
-              <Button className="w-full bg-primary hover:bg-primary/90 text-white font-semibold h-12 gap-2">
+              <Button className="w-full bg-black hover:bg-gray-800 text-white font-semibold h-12 gap-2">
                 <Search className="w-5 h-5" />
                 Search
               </Button>
@@ -82,8 +110,8 @@ export function Hero() {
           </div>
 
           <div className="mt-4 text-center">
-            <Link href="/search" className="text-xs text-primary hover:text-primary/80 font-semibold tracking-wide uppercase">
-              ADDITIONAL SEARCH OPTIONS →
+            <Link href="/properties" className="text-xs text-black hover:text-gray-600 font-semibold tracking-wide uppercase">
+              BROWSE ALL PROPERTIES →
             </Link>
           </div>
         </div>

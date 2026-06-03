@@ -59,11 +59,11 @@ export function PropertyCard({
       </div>
 
       <div className="p-6">
-        <p className="text-sm text-primary font-semibold mb-2">{displayLocation}</p>
-        <h3 className="text-xl font-bold text-foreground mb-4 line-clamp-2">{title}</h3>
+        <p className="text-sm text-black font-semibold mb-2">{displayLocation}</p>
+        <h3 className="text-xl font-bold text-black mb-4 line-clamp-2">{title}</h3>
         
-        <div className="mb-4 pb-4 border-b border-border">
-          <p className="text-3xl font-bold text-primary">
+        <div className="mb-4 pb-4 border-b border-gray-200">
+          <p className="text-3xl font-bold text-black">
             KES {(price / 1_000_000).toFixed(1)}M
           </p>
         </div>
@@ -89,8 +89,8 @@ export function PropertyCard({
           )}
         </div>
 
-        <Link href={`/listings/${id}`}>
-        <Button className="w-full bg-primary hover:bg-primary/90 text-white">
+        <Link href={`/properties/${id}`}>
+        <Button className="w-full bg-black hover:bg-gray-800 text-white">
           View Details
         </Button>
       </Link>
