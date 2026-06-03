@@ -1,139 +1,70 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { PropertyCard } from '@/components/PropertyCard'
 import { Button } from '@/components/ui/button'
-
-const PROPERTIES = [
-  {
-    id: 1,
-    title: 'Luxurious Modern Home - Karen',
-    address: 'Karen, Nairobi',
-    price: 85000000,
-    beds: 6,
-    baths: 5,
-    sqft: '5,500',
-    image: '/property-karen-1.jpg',
-    featured: true,
-  },
-  {
-    id: 2,
-    title: 'Elegant Villa - Westlands',
-    address: 'Westlands, Nairobi',
-    price: 120000000,
-    beds: 5,
-    baths: 4,
-    sqft: '4,200',
-    image: '/property-westlands-1.jpg',
-    featured: true,
-  },
-  {
-    id: 3,
-    title: 'Contemporary Home - Nakuru',
-    address: 'Nakuru County',
-    price: 35000000,
-    beds: 5,
-    baths: 4,
-    sqft: '4,000',
-    image: '/property-nakuru-1.jpg',
-    featured: true,
-  },
-  {
-    id: 4,
-    title: 'Lakeside Property - Naivasha',
-    address: 'Naivasha, Rift Valley',
-    price: 42000000,
-    beds: 4,
-    baths: 3,
-    sqft: '3,500',
-    image: '/property-naivasha-1.jpg',
-    featured: false,
-  },
-  {
-    id: 5,
-    title: 'Beachfront Villa - Mombasa',
-    address: 'Mombasa County',
-    price: 95000000,
-    beds: 5,
-    baths: 5,
-    sqft: '4,800',
-    image: '/property-mombasa-1.jpg',
-    featured: true,
-  },
-  {
-    id: 6,
-    title: 'Modern Townhouse - Nairobi CBD',
-    address: 'Nairobi CBD',
-    price: 55000000,
-    beds: 3,
-    baths: 2,
-    sqft: '2,500',
-    image: '/property-nairobi-2.jpg',
-    featured: false,
-  },
-  {
-    id: 7,
-    title: 'Residential Home - Kisumu',
-    address: 'Kisumu County',
-    price: 28000000,
-    beds: 4,
-    baths: 3,
-    sqft: '3,200',
-    image: '/property-kisumu-1.jpg',
-    featured: false,
-  },
-  {
-    id: 8,
-    title: 'Premium Residence - Nairobi',
-    address: 'Upper Hill, Nairobi',
-    price: 75000000,
-    beds: 4,
-    baths: 3,
-    sqft: '3,800',
-    image: '/property-nairobi-1.jpg',
-    featured: false,
-  },
-]
+import { properties } from '@/lib/data/properties'
+import Link from 'next/link'
 
 const COUNTIES = [
-  'All Counties',
+  'All',
   'Nairobi',
   'Nakuru',
-  'Naivasha',
   'Mombasa',
+  'Uasin Gishu',
+  'Kiambu',
   'Kisumu',
-  'Karen',
-  'Westlands',
+  'Machakos',
 ]
 
 const PRICE_RANGES = [
   { label: 'All Prices', value: 'all' },
-  { label: 'Up to 30M', value: '30' },
-  { label: '30M - 50M', value: '50' },
-  { label: '50M - 75M', value: '75' },
-  { label: '75M - 100M', value: '100' },
+  { label: 'Up to 20M', value: '20' },
+  { label: '20M - 40M', value: '40' },
+  { label: '40M - 60M', value: '60' },
+  { label: '60M - 100M', value: '100' },
   { label: '100M+', value: '1000' },
 ]
 
 const PROPERTY_TYPES = [
   'All Types',
-  'Home',
-  'Villa',
-  'Townhouse',
   'Apartment',
+  'Townhouse',
+  'Standalone',
+  'Commercial',
+  'Land',
+]
+
+const BEDROOM_OPTIONS = [
+  { label: 'Any', value: 'any' },
+  { label: '1+', value: '1' },
+  { label: '2+', value: '2' },
+  { label: '3+', value: '3' },
+  { label: '4+', value: '4' },
+  { label: '5+', value: '5' },
 ]
 
 export default function PropertiesPage() {
-  const [selectedCounty, setSelectedCounty] = useState('All Counties')
+  const searchParams = useSearchParams()
+  const countyFromParams = searchParams.get('county') || 'All'
+  
+  const [selectedCounty, setSelectedCounty] = useState(countyFromParams)
   const [selectedPrice, setSelectedPrice] = useState('all')
   const [selectedType, setSelectedType] = useState('All Types')
   const [selectedBeds, setSelectedBeds] = useState('any')
+  
+  useEffect(() => {
+    if (countyFromParams !== 'All') {
+      setSelectedCounty(countyFromParams)
+    }
+  }, [countyFromParams])
 
-  const filteredProperties = PROPERTIES.filter(property => {
+  const filteredProperties = properties.filter(property => {
     const countyMatch =
-      selectedCounty === 'All Counties' || property.address.includes(selectedCounty)
+      selectedCounty === 'All' || property.county === selectedCounty
     
     let priceMatch = true
     if (selectedPrice !== 'all') {
@@ -141,7 +72,17 @@ export default function PropertiesPage() {
       priceMatch = property.price <= maxPrice
     }
 
-    return countyMatch && priceMatch
+    let typeMatch = true
+    if (selectedType !== 'All Types') {
+      typeMatch = property.type === selectedType
+    }
+
+    let bedsMatch = true
+    if (selectedBeds !== 'any') {
+      bedsMatch = property.bedrooms >= parseInt(selectedBeds)
+    }
+
+    return countyMatch && priceMatch && typeMatch && bedsMatch
   })
 
   return (
@@ -163,12 +104,12 @@ export default function PropertiesPage() {
       {/* Search & Filters */}
       <section className="border-b border-gray-200 bg-white px-6 py-8 sm:px-12 lg:px-24">
         <div className="mx-auto max-w-6xl">
-          <h2 className="mb-6 text-lg font-semibold text-primary">Filter Properties</h2>
+          <h2 className="mb-6 text-lg font-semibold text-black">Filter Properties</h2>
           
           <div className="space-y-6">
             {/* County Filter */}
             <div>
-              <label className="block text-sm font-medium text-foreground">County</label>
+              <label className="block text-sm font-medium text-black">County</label>
               <div className="mt-3 flex flex-wrap gap-2">
                 {COUNTIES.map(county => (
                   <button
@@ -176,8 +117,8 @@ export default function PropertiesPage() {
                     onClick={() => setSelectedCounty(county)}
                     className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
                       selectedCounty === county
-                        ? 'bg-primary text-white'
-                        : 'border border-gray-300 bg-white text-foreground hover:border-primary'
+                        ? 'bg-black text-white'
+                        : 'border border-gray-300 bg-white text-foreground hover:border-black'
                     }`}
                   >
                     {county}
@@ -186,9 +127,29 @@ export default function PropertiesPage() {
               </div>
             </div>
 
+            {/* Bedroom Filter */}
+            <div>
+              <label className="block text-sm font-medium text-black">Bedrooms</label>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {BEDROOM_OPTIONS.map(option => (
+                  <button
+                    key={option.value}
+                    onClick={() => setSelectedBeds(option.value)}
+                    className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
+                      selectedBeds === option.value
+                        ? 'bg-black text-white'
+                        : 'border border-gray-300 bg-white text-foreground hover:border-black'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Price Filter */}
             <div>
-              <label className="block text-sm font-medium text-foreground">Price Range</label>
+              <label className="block text-sm font-medium text-black">Price Range</label>
               <div className="mt-3 flex flex-wrap gap-2">
                 {PRICE_RANGES.map(range => (
                   <button
@@ -196,8 +157,8 @@ export default function PropertiesPage() {
                     onClick={() => setSelectedPrice(range.value)}
                     className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
                       selectedPrice === range.value
-                        ? 'bg-primary text-white'
-                        : 'border border-gray-300 bg-white text-foreground hover:border-primary'
+                        ? 'bg-black text-white'
+                        : 'border border-gray-300 bg-white text-foreground hover:border-black'
                     }`}
                   >
                     {range.label}
@@ -206,11 +167,45 @@ export default function PropertiesPage() {
               </div>
             </div>
 
-            {/* Results Count */}
-            <div className="pt-4 border-t border-gray-200">
+            {/* Property Type Filter */}
+            <div>
+              <label className="block text-sm font-medium text-black">Property Type</label>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {PROPERTY_TYPES.map(type => (
+                  <button
+                    key={type}
+                    onClick={() => setSelectedType(type)}
+                    className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
+                      selectedType === type
+                        ? 'bg-black text-white'
+                        : 'border border-gray-300 bg-white text-foreground hover:border-black'
+                    }`}
+                  >
+                    {type}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Results Count & Reset */}
+            <div className="pt-4 border-t border-gray-200 flex items-center justify-between">
               <p className="text-sm text-muted-foreground">
-                Showing {filteredProperties.length} of {PROPERTIES.length} properties
+                Showing <span className="font-semibold text-black">{filteredProperties.length}</span> of <span className="font-semibold text-black">{properties.length}</span> properties
               </p>
+              {(selectedCounty !== 'All' || selectedPrice !== 'all' || selectedType !== 'All Types' || selectedBeds !== 'any') && (
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => {
+                    setSelectedCounty('All')
+                    setSelectedPrice('all')
+                    setSelectedType('All Types')
+                    setSelectedBeds('any')
+                  }}
+                >
+                  Clear Filters
+                </Button>
+              )}
             </div>
           </div>
         </div>
@@ -222,7 +217,18 @@ export default function PropertiesPage() {
           {filteredProperties.length > 0 ? (
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {filteredProperties.map(property => (
-                <PropertyCard key={property.id} {...property} />
+                <PropertyCard 
+                  key={property.id} 
+                  id={property.id}
+                  title={property.title}
+                  address={`${property.location}, ${property.county}`}
+                  price={property.price}
+                  beds={property.bedrooms}
+                  baths={property.bathrooms}
+                  sqft={property.squareFeet.toString()}
+                  image={property.image}
+                  featured={true}
+                />
               ))}
             </div>
           ) : (
@@ -232,10 +238,12 @@ export default function PropertiesPage() {
               </p>
               <Button
                 onClick={() => {
-                  setSelectedCounty('All Counties')
+                  setSelectedCounty('All')
                   setSelectedPrice('all')
+                  setSelectedType('All Types')
+                  setSelectedBeds('any')
                 }}
-                className="mt-4 bg-primary text-white hover:bg-primary/90"
+                className="mt-4 bg-black text-white hover:bg-gray-800"
               >
                 Reset Filters
               </Button>
@@ -245,18 +253,17 @@ export default function PropertiesPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-primary px-6 py-16 text-white sm:px-12 lg:px-24">
+      <section className="bg-black px-6 py-16 text-white sm:px-12 lg:px-24">
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="text-3xl font-bold">Can't Find What You're Looking For?</h2>
           <p className="mt-4 text-white/90">
-            Contact Joyce Mwangi for personalized property recommendations
+            Contact our team for personalized property recommendations
           </p>
-          <a
-            href="/contact"
-            className="mt-6 inline-block rounded-lg bg-white px-8 py-3 font-semibold text-primary hover:bg-gray-100"
-          >
-            Get in Touch
-          </a>
+          <Link href="/contact">
+            <Button className="mt-6 bg-white text-black hover:bg-gray-100">
+              Get in Touch
+            </Button>
+          </Link>
         </div>
       </section>
 
