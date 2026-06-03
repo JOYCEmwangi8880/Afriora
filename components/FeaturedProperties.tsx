@@ -1,11 +1,11 @@
 'use client'
 
 import { PropertyCard } from './PropertyCard'
-import { properties} from '@/lib/properties'
+import { properties} from '@/lib/data/properties'
 
 export function FeaturedProperties() {
 
-  const FEATURED_PROPERTIES = properties.filter(p => p.featured)
+  const FEATURED_PROPERTIES = properties.slice(0, 6)
 
   return (
     <section id="properties" className="py-20 px-4 sm:px-6 lg:px-8 bg-background">
