@@ -17,8 +17,9 @@ export const generateStaticParams = () => {
   }))
 }
 
-export const generateMetadata = ({ params }: { params: { slug: string } }) => {
-  const neighborhood = neighborhoods.find(n => n.slug === params.slug)
+export const generateMetadata = async ({ params }: { params: Promise<{ slug: string }> }) => {
+  const { slug } = await params
+  const neighborhood = neighborhoods.find(n => n.slug === slug)
   if (!neighborhood) return {}
 
   return {
@@ -27,12 +28,13 @@ export const generateMetadata = ({ params }: { params: { slug: string } }) => {
   }
 }
 
-export default function NeighborhoodDetailPage({
+export default async function NeighborhoodDetailPage({
   params,
 }: {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }) {
-  const neighborhood = neighborhoods.find(n => n.slug === params.slug)
+  const { slug } = await params
+  const neighborhood = neighborhoods.find(n => n.slug === slug)
 
   if (!neighborhood) {
     notFound()
@@ -58,7 +60,7 @@ export default function NeighborhoodDetailPage({
         <div className="absolute inset-0 bg-black/40"></div>
         <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 md:p-12">
           <div className="max-w-7xl mx-auto w-full">
-            <Badge className="bg-white text-primary mb-4">
+            <Badge className="bg-white text-black mb-4">
               {neighborhood.county}
             </Badge>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
@@ -121,7 +123,7 @@ export default function NeighborhoodDetailPage({
                   </div>
                 </div>
                 <Link href="/search">
-                  <Button className="w-full mt-6 bg-primary text-white hover:bg-primary/90">
+                  <Button className="w-full mt-6 bg-black text-white hover:bg-gray-800">
                     View Properties
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
@@ -137,8 +139,8 @@ export default function NeighborhoodDetailPage({
               {neighborhood.highlights.map((highlight) => (
                 <Card key={highlight} className="p-6 hover:shadow-lg transition-shadow">
                   <div className="flex gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Home className="w-6 h-6 text-primary" />
+                    <div className="w-12 h-12 rounded-lg bg-gray-200 flex items-center justify-center flex-shrink-0">
+                      <Home className="w-6 h-6 text-black" />
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">{highlight}</p>
@@ -155,7 +157,7 @@ export default function NeighborhoodDetailPage({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {neighborhood.amenities.map((amenity) => (
                 <div key={amenity} className="flex items-start gap-3 p-4 bg-secondary rounded-lg">
-                  <MapIcon className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                  <MapIcon className="w-5 h-5 text-black flex-shrink-0 mt-1" />
                   <span className="text-foreground">{amenity}</span>
                 </div>
               ))}
@@ -165,7 +167,7 @@ export default function NeighborhoodDetailPage({
           {/* Schools */}
           <div className="mb-16">
             <h2 className="text-3xl font-bold text-foreground mb-8 flex items-center gap-2">
-              <GraduationCap className="w-8 h-8 text-primary" />
+              <GraduationCap className="w-8 h-8 text-black" />
               Schools & Education
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -185,7 +187,7 @@ export default function NeighborhoodDetailPage({
           <div className="mb-16 grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
               <h2 className="text-3xl font-bold text-foreground mb-8 flex items-center gap-2">
-                <Car className="w-8 h-8 text-primary" />
+                <Car className="w-8 h-8 text-black" />
                 Transportation
               </h2>
               <Card className="p-8">
@@ -195,11 +197,10 @@ export default function NeighborhoodDetailPage({
                 <div className="space-y-4">
                   <div className="flex justify-between items-center p-4 bg-secondary rounded-lg">
                     <span className="text-foreground font-semibold">To Nairobi Downtown</span>
-                    <span className="text-primary font-bold">{neighborhood.transport.toDowntown}</span>
+                    <span className="text-black font-bold">{neighborhood.transport.toDowntown}</span>
                   </div>
-                  <div className="flex justify-between items-center p-4 bg-secondary rounded-lg">
-                    <span className="text-foreground font-semibold">To Jomo Kenyatta Airport</span>
-                    <span className="text-primary font-bold">{neighborhood.transport.toJomo}</span>
+                  <div>
+                    <span className="text-black font-bold">{neighborhood.transport.toJomo}</span>
                   </div>
                 </div>
               </Card>
@@ -208,45 +209,41 @@ export default function NeighborhoodDetailPage({
             {/* Demographics */}
             <div>
               <h2 className="text-3xl font-bold text-foreground mb-8 flex items-center gap-2">
-                <Users className="w-8 h-8 text-primary" />
+                <Users className="w-8 h-8 text-black" />
                 Demographics
               </h2>
               <Card className="p-8">
                 <div className="space-y-4">
                   <div className="flex justify-between items-center p-4 bg-secondary rounded-lg">
                     <span className="text-foreground font-semibold">Average Age</span>
-                    <span className="text-primary font-bold">{neighborhood.demographics.avgAge}</span>
+                    <span className="text-black font-bold">{neighborhood.demographics.avgAge}</span>
                   </div>
                   <div className="flex justify-between items-center p-4 bg-secondary rounded-lg">
                     <span className="text-foreground font-semibold">Families</span>
-                    <span className="text-primary font-bold">{neighborhood.demographics.familiesPercent}</span>
+                    <span className="text-black font-bold">{neighborhood.demographics.familiesPercent}</span>
                   </div>
                   <div className="flex justify-between items-center p-4 bg-secondary rounded-lg">
                     <span className="text-foreground font-semibold">Investors</span>
-                    <span className="text-primary font-bold">{neighborhood.demographics.investorsPercent}</span>
+                    <span className="text-black font-bold">{neighborhood.demographics.investorsPercent}</span>
                   </div>
-                  {neighborhood.demographics.expatPercent && (
-                    <div className="flex justify-between items-center p-4 bg-secondary rounded-lg">
-                      <span className="text-foreground font-semibold">Expatriate Community</span>
-                      <span className="text-primary font-bold">{neighborhood.demographics.expatPercent}</span>
-                    </div>
-                  )}
+                  <div className="flex justify-between items-center p-4 bg-secondary rounded-lg">
+                    <span className="text-foreground font-semibold">Expat Percentage</span>
+                    <span className="text-black font-bold">{neighborhood.demographics.expatPercent}</span>
+                  </div>
                 </div>
               </Card>
             </div>
           </div>
 
           {/* CTA Section */}
-          <div className="bg-primary rounded-2xl p-8 md:p-12 text-white text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Ready to Find Your Home in {neighborhood.name}?
-            </h2>
+          <div className="bg-black rounded-2xl p-8 md:p-12 text-white text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Interested in {neighborhood.name}?</h2>
             <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-              Browse available properties, get a home valuation, or contact our team for personalized assistance.
+              Let us help you find the perfect property in this wonderful neighborhood
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/search">
-                <Button size="lg" className="bg-white text-primary hover:bg-gray-100">
+              <Link href="/properties">
+                <Button size="lg" className="bg-white text-black hover:bg-gray-100">
                   View Properties
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
@@ -257,6 +254,7 @@ export default function NeighborhoodDetailPage({
                 </Button>
               </Link>
             </div>
+          </div>
           </div>
 
           {/* Related Neighborhoods */}
@@ -278,7 +276,7 @@ export default function NeighborhoodDetailPage({
                       <div className="p-6">
                         <h3 className="text-xl font-bold text-foreground mb-2">{related.name}</h3>
                         <p className="text-sm text-gray-600 mb-4">{related.shortDescription}</p>
-                        <p className="font-semibold text-primary">{related.averagePrice}</p>
+                        <p className="font-semibold text-black">{related.averagePrice}</p>
                       </div>
                     </Card>
                   </Link>
@@ -286,7 +284,6 @@ export default function NeighborhoodDetailPage({
               </div>
             </div>
           )}
-        </div>
       </section>
 
       <Footer />
