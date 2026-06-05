@@ -20,6 +20,9 @@ export default function Home() {
       <Navigation />
       <Hero />
 
+     
+     
+
      {/* Quick Actions Section */}
 <section className="py-28 bg-white">
   <div className="max-w-7xl mx-auto px-6 sm:px-8">
