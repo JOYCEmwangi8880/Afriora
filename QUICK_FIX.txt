@@ -1,0 +1,92 @@
+════════════════════════════════════════════════════════════════════
+                       QUICK FIX - 404 ERRORS
+════════════════════════════════════════════════════════════════════
+
+YOU ARE HERE: Your app shows 404 on /neighborhoods/karen
+
+SOLUTION IN 3 STEPS:
+
+1. COPY THE CODE
+   File: EXACT_CODE_TO_COPY.md (in this project)
+   Copy the ENTIRE code block from that file
+
+2. PASTE IN YOUR PROJECT
+   Path: app/neighborhoods/[slug]/page.tsx
+   Select all → Delete → Paste the code → Save
+
+3. RESTART YOUR SERVER
+   Press Ctrl+C to stop
+   Run: npm run dev
+   Wait for "compiled successfully"
+
+4. TEST
+   http://localhost:3000/neighborhoods/karen
+   Should work now! ✓
+
+════════════════════════════════════════════════════════════════════
+
+IF STILL 404:
+
+A) Delete cache:
+   rm -rf .next
+
+B) Restart:
+   npm run dev
+
+C) Check imports in [slug]/page.tsx:
+   Line 3: import { neighborhoods } from '@/lib/data/neighborhoods'
+   
+D) Check Line 12:
+   export const dynamic = 'force-dynamic'
+
+E) Check Line 36:
+   const { slug } = await params
+   (Must have AWAIT)
+
+════════════════════════════════════════════════════════════════════
+
+KEY DIFFERENCES FROM OLD CODE:
+
+OLD (DOESN'T WORK):
+- params: { slug: string }
+- const { slug } = params
+- function NeighborhoodDetailPage (not async)
+
+NEW (WORKS):
+- params: Promise<{ slug: string }>
+- const { slug } = await params
+- async function NeighborhoodDetailPage
+- export const dynamic = 'force-dynamic'
+
+════════════════════════════════════════════════════════════════════
+
+WHAT TO TEST:
+
+✓ /neighborhoods/karen
+✓ /neighborhoods/westlands
+✓ /neighborhoods/mombasa
+✓ /neighborhoods/eldoret
+✓ /neighborhoods/nakuru
+
+All should load without 404
+
+════════════════════════════════════════════════════════════════════
+
+DOCUMENTATION:
+
+EXACT_CODE_TO_COPY.md    → Complete code ready to paste
+TROUBLESHOOTING_404.md   → Detailed debugging steps
+START_HERE.txt           → General overview
+
+════════════════════════════════════════════════════════════════════
+
+STILL NEED HELP?
+
+Check:
+1. File path: app/neighborhoods/[slug]/page.tsx
+2. Code pasted completely
+3. Server restarted
+4. Browser cache cleared (hard refresh: Ctrl+Shift+R)
+5. Check console for import errors
+
+════════════════════════════════════════════════════════════════════
