@@ -68,12 +68,12 @@ export const properties: Property[] = [
     squareFeet: 100000,
     propertyType: 'Standalone',
     status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1600585154341-be6161a56a0c?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1600585154342-be6161a56a0c?w=800&h=600&fit=crop',
-    ],
+   image: '/property-karen-1.jpg',
+images: [
+  '/property-karen-1.jpg',
+  '/property-karen-1.jpg',
+  '/property-karen-1.jpg',
+],
     amenities: [
       'Tennis Court',
       'Swimming Pool',
@@ -132,12 +132,12 @@ export const properties: Property[] = [
     squareFeet: 60000,
     propertyType: 'Apartment',
     status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1512917774080-9b116b3b3440?w=800&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1512917774080-9b116b3b3440?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1512917774081-9b116b3b3440?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1512917774082-9b116b3b3440?w=800&h=600&fit=crop',
-    ],
+    image: '/property-westlands-1.jpg',
+images: [
+  '/property-westlands-1.jpg',
+  '/property-westlands-1.jpg',
+  '/property-westlands-1.jpg',
+],
     amenities: [
       'City Views',
       'Balcony',
@@ -196,12 +196,12 @@ export const properties: Property[] = [
     squareFeet: 60000,
     propertyType: 'Townhouse',
     status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1600573472551-8090b5e0745e?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1600573472552-8090b5e0745e?w=800&h=600&fit=crop',
-    ],
+   image: '/property-nairobi-1.jpg',
+images: [
+  '/property-nairobi-1.jpg',
+  '/property-nairobi-2.jpg',
+  '/property-nairobi-1.jpg',
+],
     amenities: [
       'Modern Kitchen',
       'Garden',
@@ -260,12 +260,13 @@ export const properties: Property[] = [
     squareFeet: 500000,
     propertyType: 'Land',
     status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1500595046891-9a86dc8e8b3d?w=800&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1500595046891-9a86dc8e8b3d?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1500595046892-9a86dc8e8b3d?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1500595046893-9a86dc8e8b3d?w=800&h=600&fit=crop',
-    ],
+   image: '/property-naivasha-1.jpg',
+images: [
+  '/property-naivasha-1.jpg',
+  '/property-naivasha-1.jpg',
+  '/property-naivasha-1.jpg',
+],
+
     amenities: [
       'Level Terrain',
       'Good Access Road',
@@ -323,12 +324,12 @@ export const properties: Property[] = [
     squareFeet: 20000,
     propertyType: 'Commercial',
     status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1486406146927-c627a92ad1ab?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1486406146928-c627a92ad1ab?w=800&h=600&fit=crop',
-    ],
+  image: '/property-nakuru-1.jpg',
+images: [
+  '/property-nakuru-1.jpg',
+  '/property-nakuru-1.jpg',
+  '/property-nakuru-1.jpg',
+],
     amenities: [
       'Ground Floor Retail',
       'Office Space Upstairs',
@@ -387,12 +388,12 @@ export const properties: Property[] = [
     squareFeet: 60000,
     propertyType: 'Standalone',
     status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1507003211170-0a1dd7228f2d?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1507003211171-0a1dd7228f2d?w=800&h=600&fit=crop',
-    ],
+    image: '/property-mombasa-1.jpg',
+images: [
+  '/property-mombasa-1.jpg',
+  '/property-mombasa-1.jpg',
+  '/property-mombasa-1.jpg',
+],
     amenities: [
       'Beach Access',
       'Sea Views',
@@ -451,12 +452,12 @@ export const properties: Property[] = [
     squareFeet: 60000,
     propertyType: 'Standalone',
     status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1564013799920-ab600027ffc6?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1564013799921-ab600027ffc6?w=800&h=600&fit=crop',
-    ],
+   image: '/property-nairobi-2.jpg',
+images: [
+  '/property-nairobi-2.jpg',
+  '/property-nairobi-2.jpg',
+  '/property-nairobi-2.jpg',
+],
     amenities: [
       'Open Plan Living',
       'Modern Kitchen',
@@ -579,12 +580,12 @@ export const properties: Property[] = [
     squareFeet: 50000,
     propertyType: 'Land',
     status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1500382017468-7049e00d5e96?w=800&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1500382017468-7049e00d5e96?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1500382017469-7049e00d5e96?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1500382017470-7049e00d5e96?w=800&h=600&fit=crop',
-    ],
+  image: '/property-karen-1.jpg',
+images: [
+  '/property-karen-1.jpg',
+  '/property-karen-1.jpg',
+  '/property-karen-1.jpg',
+],
     amenities: [
       'Level Terrain',
       'Strategic Location',
@@ -643,12 +644,12 @@ export const properties: Property[] = [
     squareFeet: 60000,
     propertyType: 'Standalone',
     status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1600585154341-be6161a56a0c?w=800&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1600585154342-be6161a56a0c?w=800&h=600&fit=crop',
-    ],
+    image: '/property-karen-1.jpg',
+images: [
+  '/property-karen-1.jpg',
+  '/property-karen-1.jpg',
+  '/property-karen-1.jpg',
+],
     amenities: [
       'Mountain Views',
       'Panoramic Vistas',
