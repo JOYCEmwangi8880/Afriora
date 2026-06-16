@@ -1,11 +1,11 @@
 """
-Database Models
-Defines the structure of all tables in the database
+DATABASE MODELS - FLASK-SQLALCHEMY
+Defines all database table structures for Properties and Neighborhoods
 """
 
 from datetime import datetime
-from sqlalchemy import Column, Integer, String, Float, Text, DateTime, Boolean, Enum
-from database import Base
+from sqlalchemy import Column, Integer, String, Text, DateTime, Boolean, Enum
+from database import db
 import enum
 
 # ============================================================================
@@ -31,10 +31,10 @@ class PropertyStatus(str, enum.Enum):
 # PROPERTY MODEL
 # ============================================================================
 
-class Property(Base):
+class Property(db.Model):
     """
     Property Model - Represents a real estate property
-    Maps to properties table in database
+    Maps to 'properties' table in MySQL database
     """
     __tablename__ = "properties"
 
@@ -78,10 +78,10 @@ class Property(Base):
 # NEIGHBORHOOD MODEL
 # ============================================================================
 
-class Neighborhood(Base):
+class Neighborhood(db.Model):
     """
     Neighborhood Model - Represents a location/community
-    Maps to neighborhoods table in database
+    Maps to 'neighborhoods' table in MySQL database
     """
     __tablename__ = "neighborhoods"
 
@@ -132,7 +132,7 @@ class Neighborhood(Base):
 # AMENITY MODEL (for neighborhoods)
 # ============================================================================
 
-class Amenity(Base):
+class Amenity(db.Model):
     """
     Amenity Model - Represents amenities available in a neighborhood
     """
@@ -151,7 +151,7 @@ class Amenity(Base):
 # SCHOOL MODEL (for neighborhoods)
 # ============================================================================
 
-class School(Base):
+class School(db.Model):
     """
     School Model - Represents schools in a neighborhood
     """
