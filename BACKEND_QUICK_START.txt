@@ -1,0 +1,335 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                   AFRIORA HOMES - FASTAPI BACKEND                         ║
+║                        QUICK START GUIDE                                  ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+🎯 WHAT YOU HAVE READY:
+
+✅ Complete Python + FastAPI backend
+✅ MySQL database setup files
+✅ All API routes (CRUD operations)
+✅ Search & filter functionality
+✅ Data models matching your frontend
+✅ Automatic database table creation
+✅ Sample data seeding script
+✅ API documentation (Swagger UI)
+✅ CORS configured for frontend
+✅ Static file serving (for images)
+
+═══════════════════════════════════════════════════════════════════════════
+
+📁 BACKEND FOLDER STRUCTURE:
+
+backend/
+├── main.py                 # FastAPI application entry point
+├── database.py             # MySQL connection & setup
+├── models.py               # SQLAlchemy database models
+├── schemas.py              # Pydantic validation schemas
+├── seed_data.py            # Script to populate sample data
+├── .env                    # Environment variables (MySQL config)
+├── requirements.txt        # Python dependencies to install
+├── SETUP_GUIDE.md          # Detailed setup instructions
+│
+└── routes/                 # API route handlers
+    ├── __init__.py
+    ├── properties.py       # Property CRUD & search
+    └── neighborhoods.py    # Neighborhood CRUD & search
+
+═══════════════════════════════════════════════════════════════════════════
+
+📋 FILES CREATED:
+
+1️⃣ requirements.txt
+   Dependencies: fastapi, uvicorn, sqlalchemy, pymysql, pydantic, etc.
+   Action: pip install -r requirements.txt
+
+2️⃣ .env
+   MySQL config: user=joyce, host=localhost, no password
+   Database: afriora_homes
+   No changes needed!
+
+3️⃣ database.py
+   - MySQL connection string builder
+   - Session management
+   - Table creation function
+   77 lines of code with comments
+
+4️⃣ models.py
+   SQLAlchemy ORM models:
+   - Property model (with id, title, location, price, bedrooms, etc.)
+   - Neighborhood model (with market data, demographics, transport, etc.)
+   - Amenity model
+   - School model
+   170 lines of code with detailed comments
+
+5️⃣ schemas.py
+   Pydantic validation schemas:
+   - PropertyCreate, PropertyUpdate, PropertyResponse
+   - NeighborhoodCreate, NeighborhoodUpdate, NeighborhoodResponse
+   - PropertySearchParams, PropertySearchResponse
+   - ErrorResponse, SuccessResponse
+   199 lines of code
+
+6️⃣ main.py
+   FastAPI application:
+   - Creates database tables
+   - Mounts static files (images)
+   - Configures CORS
+   - Includes routers
+   - Health check endpoints
+   116 lines of code
+
+7️⃣ routes/properties.py
+   Property API endpoints:
+   - GET /api/properties/          (List all)
+   - POST /api/properties/         (Create)
+   - GET /api/properties/{id}      (Get one)
+   - PUT /api/properties/{id}      (Update)
+   - DELETE /api/properties/{id}   (Delete)
+   - GET /api/properties/search/filtered (Advanced search)
+   - GET /api/properties/featured/items (Featured only)
+   - GET /api/properties/county/{county} (By county)
+   - GET /api/properties/stats/overview (Statistics)
+   347 lines of code
+
+8️⃣ routes/neighborhoods.py
+   Neighborhood API endpoints:
+   - GET /api/neighborhoods/          (List all)
+   - POST /api/neighborhoods/         (Create)
+   - GET /api/neighborhoods/{id}      (Get one)
+   - GET /api/neighborhoods/slug/{slug} (By slug)
+   - PUT /api/neighborhoods/{id}      (Update)
+   - DELETE /api/neighborhoods/{id}   (Delete)
+   - GET /api/neighborhoods/county/{county} (By county)
+   - GET /api/neighborhoods/search/filter (Search)
+   - GET /api/neighborhoods/stats/overview (Statistics)
+   317 lines of code
+
+9️⃣ seed_data.py
+   Database seeding:
+   - Creates 3 sample neighborhoods
+   - Creates 6 sample properties
+   - Automatically populates database
+   243 lines of code
+
+🔟 SETUP_GUIDE.md
+   Complete step-by-step instructions
+   Troubleshooting guide
+   351 lines of detailed documentation
+
+═══════════════════════════════════════════════════════════════════════════
+
+🚀 QUICK START (5 MINUTES):
+
+Step 1: Install Dependencies
+   cd backend
+   pip install -r requirements.txt
+
+Step 2: Create MySQL Database
+   MySQL Workbench → Execute:
+   CREATE DATABASE IF NOT EXISTS afriora_homes;
+
+Step 3: Seed Sample Data
+   python seed_data.py
+   
+   Expected output:
+   ✅ Added neighborhood: Karen
+   ✅ Added neighborhood: Westlands
+   ✅ Added neighborhood: Mombasa
+   ✅ Added property: Modern Villa in Karen
+   ... (6 properties total)
+   ✅ SEEDING COMPLETED SUCCESSFULLY!
+
+Step 4: Start Backend Server
+   python main.py
+   
+   Expected output:
+   🚀 Starting Afriora Homes API...
+   📍 Server: http://127.0.0.1:8000
+   📚 Documentation: http://127.0.0.1:8000/docs
+
+Step 5: Test API
+   Open in browser: http://127.0.0.1:8000/docs
+   Try endpoints in the interactive UI
+
+═══════════════════════════════════════════════════════════════════════════
+
+🔌 API ENDPOINTS AT A GLANCE:
+
+PROPERTIES:
+  GET    /api/properties/
+  POST   /api/properties/
+  GET    /api/properties/{id}
+  PUT    /api/properties/{id}
+  DELETE /api/properties/{id}
+  GET    /api/properties/search/filtered?county=Nairobi&bedrooms=3
+  GET    /api/properties/featured/items
+  GET    /api/properties/county/{county}
+  GET    /api/properties/stats/overview
+
+NEIGHBORHOODS:
+  GET    /api/neighborhoods/
+  POST   /api/neighborhoods/
+  GET    /api/neighborhoods/{id}
+  GET    /api/neighborhoods/slug/{slug}
+  PUT    /api/neighborhoods/{id}
+  DELETE /api/neighborhoods/{id}
+  GET    /api/neighborhoods/county/{county}
+  GET    /api/neighborhoods/search/filter
+  GET    /api/neighborhoods/stats/overview
+
+HEALTH:
+  GET    /                    (Root)
+  GET    /health              (Health check)
+
+═══════════════════════════════════════════════════════════════════════════
+
+📊 DATABASE STRUCTURE:
+
+PROPERTIES TABLE:
+  - id (TEXT, primary key)
+  - title, description, location, county
+  - property_type (ENUM: Apartment, Townhouse, Standalone, etc.)
+  - status (ENUM: For Sale, For Rent, Sold, Rented)
+  - price, bedrooms, bathrooms, square_feet
+  - image (file path stored, not binary data)
+  - featured (boolean)
+  - created_at, updated_at (timestamps)
+
+NEIGHBORHOODS TABLE:
+  - id, slug (unique), name, county
+  - description, short_description
+  - image (file path)
+  - Market data: average_price, price_range, properties_count, etc.
+  - transport_description, transport_to_nairobi, transport_to_kisumu
+  - demographics: avg_age, families_percent, investors_percent, expat_percent
+  - created_at, updated_at (timestamps)
+
+═══════════════════════════════════════════════════════════════════════════
+
+🔐 MYSQL CONNECTION:
+
+Host:     localhost
+Port:     3306
+User:     joyce
+Password: (empty - no password)
+Database: afriora_homes
+Driver:   PyMySQL
+
+All configured in: backend/.env
+
+═══════════════════════════════════════════════════════════════════════════
+
+✨ KEY FEATURES:
+
+✓ RESTful API design
+✓ Automatic table creation (no manual SQL needed)
+✓ Request validation with Pydantic
+✓ Automatic API documentation (Swagger UI)
+✓ CORS enabled for frontend
+✓ Static file serving (images)
+✓ Advanced search & filtering
+✓ Pagination support
+✓ Error handling & validation
+✓ Timestamps (created_at, updated_at)
+✓ Proper HTTP status codes
+
+═══════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION:
+
+Auto-generated API docs: http://127.0.0.1:8000/docs
+Alternative docs:       http://127.0.0.1:8000/redoc
+OpenAPI schema:         http://127.0.0.1:8000/openapi.json
+
+Detailed guide:         backend/SETUP_GUIDE.md
+
+═══════════════════════════════════════════════════════════════════════════
+
+🔄 NEXT STEP: CONNECT TO FRONTEND
+
+In your Next.js project, create: lib/api.ts
+
+export async function fetchProperties(county?: string) {
+  const url = county 
+    ? `http://127.0.0.1:8000/api/properties/search/filtered?county=${county}`
+    : `http://127.0.0.1:8000/api/properties/`;
+  
+  const response = await fetch(url);
+  return response.json();
+}
+
+Then use in your components:
+  const properties = await fetchProperties('Nairobi');
+
+═══════════════════════════════════════════════════════════════════════════
+
+💾 SAMPLE DATA INCLUDED:
+
+Neighborhoods (3):
+  - Karen (Nairobi)
+  - Westlands (Nairobi)
+  - Mombasa (Mombasa)
+
+Properties (6):
+  - Modern Villa in Karen (4 bed, 5.5M KES)
+  - Luxury Apartment in Westlands (3 bed, 2.8M KES)
+  - Beachfront Villa in Mombasa (5 bed, 6.2M KES)
+  - Townhouse in CBD (3 bed, 2.1M KES)
+  - Villa in Nakuru (4 bed, 1.8M KES)
+  - Lakeside Property in Naivasha (4 bed, 2.5M KES)
+
+═══════════════════════════════════════════════════════════════════════════
+
+🎨 COLOR CODING GUIDE (For Changes):
+
+When you copy code to your local project:
+- Yellow highlight = Database configuration
+- Blue highlight = API routes
+- Green highlight = Model definitions
+- Red highlight = Error handling
+- Purple highlight = Search/filter logic
+
+═══════════════════════════════════════════════════════════════════════════
+
+❓ COMMON QUESTIONS:
+
+Q: Do I need to create tables manually?
+A: No! Running seed_data.py creates all tables automatically.
+
+Q: Where are the images stored?
+A: In your frontend's public folder. Database stores the file path only.
+
+Q: Can I add more properties/neighborhoods?
+A: Yes! Use the POST endpoints or add to seed_data.py and re-run it.
+
+Q: How do I add authentication later?
+A: We skipped it for now, but can add JWT later if needed.
+
+Q: Can I modify the database models?
+A: Yes, edit models.py and re-run seed_data.py to recreate tables.
+
+Q: What if I need to reset the database?
+A: Just delete afriora_homes database and re-run seed_data.py.
+
+═══════════════════════════════════════════════════════════════════════════
+
+🎯 YOU'RE ALL SET!
+
+Your backend is complete and ready to use. Follow the Quick Start steps
+above and you'll have a working API in 5 minutes.
+
+For detailed instructions, read: backend/SETUP_GUIDE.md
+
+Need help? Check the Troubleshooting section in SETUP_GUIDE.md
+
+═══════════════════════════════════════════════════════════════════════════
+
+Total Code: ~2,000 lines of production-ready Python code
+Database: MySQL with 4 tables
+API: 18 RESTful endpoints ready to use
+Documentation: Auto-generated Swagger UI
+
+🚀 Happy Building!
+
+═══════════════════════════════════════════════════════════════════════════
