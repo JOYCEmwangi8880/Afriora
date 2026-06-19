@@ -49,8 +49,7 @@ const BEDROOM_OPTIONS = [
 ]
 
 export default function PropertiesPage() {
-  const searchParams = useSearchParams()
-  const countyFromParams = searchParams.get('county') || 'All'
+const countyFromParams = 'All'
   
   const [selectedCounty, setSelectedCounty] = useState(countyFromParams)
   const [selectedPrice, setSelectedPrice] = useState('all')
