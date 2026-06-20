@@ -2,7 +2,6 @@
 export const dynamic = 'force-dynamic'
 
 import { useState, useEffect } from 'react'
-import { useSearchParams } from 'next/navigation'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { PropertyCard } from '@/components/PropertyCard'
@@ -74,7 +73,7 @@ const countyFromParams = 'All'
 
     let typeMatch = true
     if (selectedType !== 'All Types') {
-      typeMatch = property.type === selectedType
+      typeMatch = property.propertyType === selectedType
     }
 
     let bedsMatch = true
