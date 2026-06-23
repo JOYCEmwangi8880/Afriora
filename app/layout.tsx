@@ -1,16 +1,18 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import LiveChat from '@/components/LiveChat'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ['latin'],
+})
 
 export const metadata: Metadata = {
   title: 'Afriora | Luxury Real Estate in Kenya',
-  description: 'Discover premium residential properties across Kenya. Find your dream home in Nairobi, Nakuru, Naivasha, and more. Expert real estate services by Joyce Mwangi.',
-  
+  description:
+    'Discover premium residential properties across Kenya. Find your dream home in Nairobi, Nakuru, Naivasha, and more. Expert real estate services by Joyce Mwangi.',
+
   icons: {
     icon: [
       {
@@ -37,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background">
-      <body className="font-sans antialiased">
+      <body className={`${inter.className} font-sans antialiased`}>
         {children}
         <LiveChat />
         {process.env.NODE_ENV === 'production' && <Analytics />}
